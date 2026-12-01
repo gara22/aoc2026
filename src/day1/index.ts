@@ -18,7 +18,7 @@ function solve() {
         counterObj[el] = 1;
       }
     });
-  const sorted = Object.entries(counterObj).toSorted((a, b) => b[1] - a[1]);
+  const sorted = Object.entries(counterObj).toSorted((a, b) => a[1] - b[1]);
   return sorted.slice(0, 3).reduce((prev, acc) => prev * Number(acc[0]), 1);
 }
 
