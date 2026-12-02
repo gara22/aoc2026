@@ -8,7 +8,7 @@ const inputs = lines.split("\n");
 
 //roygbv
 const positions: Record<string, number> = {
-  r: 0,
+  r: 6,
   o: 1,
   y: 2,
   g: 3,
@@ -19,6 +19,21 @@ const positions: Record<string, number> = {
 function solve() {
   const input = inputs[0];
 
+  // rearrange input
+  const rearrangedInput = input
+    .split("")
+    .toSorted((a, b) => positions[b] - positions[a])
+    .join("");
+
+  return calculateDistanceOfSequence(rearrangedInput);
+}
+
+function calculateDistance(current: string, color: string) {
+  const diff = Math.abs(positions[color] - positions[current]);
+  return positions[current] < positions[color] ? diff : 6 - diff;
+}
+
+function calculateDistanceOfSequence(input: string) {
   let sum = 0;
   let position = "r";
 
@@ -28,11 +43,6 @@ function solve() {
   }
 
   return sum;
-}
-
-function calculateDistance(current: string, color: string) {
-  const diff = Math.abs(positions[color] - positions[current]);
-  return positions[current] < positions[color] ? diff : 6 - diff;
 }
 
 console.log(solve());
